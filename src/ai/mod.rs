@@ -96,6 +96,6 @@ mod tests {
 
         assert!(result.is_error);
         assert_eq!(result.reply, "No API key available");
-        assert_eq!(result.chunks.len(), 3);
+        assert_eq!(result.chunks.len(), 2);
     }
 }

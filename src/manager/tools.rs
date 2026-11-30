@@ -19,7 +19,7 @@ pub const MANAGER_SYSTEM_PROMPT: &str = r#"You are the Operations Manager Assist
 pub fn build_manager_tools() -> ToolRegistry {
     let mut registry = ToolRegistry::new();
 
-    register_tools!(registry, CatalogTools, use_impl: true, [
+    register_tools!(registry, CatalogTools, [
         search_products => |products| format!("Found {} product(s)", products.len()),
         get_product_details => |p| match p {
             Some(p) => format!("Details for {} ({})", p.name, p.product_id),
@@ -27,7 +27,7 @@ pub fn build_manager_tools() -> ToolRegistry {
         },
     ]);
 
-    register_tools!(registry, InventoryTools, use_impl: true, [
+    register_tools!(registry, InventoryTools, [
         check_inventory => |avail| {
             format!(
                 "Product {} has {} available in region {} (total: {})",
@@ -36,7 +36,7 @@ pub fn build_manager_tools() -> ToolRegistry {
         },
     ]);
 
-    register_tools!(registry, ManagerOrderTools, use_impl: true, [
+    register_tools!(registry, ManagerOrderTools, [
         search_orders => |orders| format!("Found {} matching order(s)", orders.len()),
         list_recent_orders => |orders| format!("Retrieved {} recent order(s)", orders.len()),
         get_order_details => |o| match o {
