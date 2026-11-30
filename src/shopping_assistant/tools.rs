@@ -105,7 +105,7 @@ pub struct GetCustomerOrderHistoryArgs {
 pub fn build_shopping_assistant_tools(user_id: String) -> ToolRegistry {
     let mut registry = ToolRegistry::new();
 
-    register_tools!(registry, CatalogTools, use_impl: true, [
+    register_tools!(registry, CatalogTools , [
         search_products => |products| format!("Found {} product(s)", products.len()),
         get_product_details => |p| match p {
             Some(p) => format!("Details for {} ({})", p.name, p.product_id),
@@ -113,7 +113,7 @@ pub fn build_shopping_assistant_tools(user_id: String) -> ToolRegistry {
         },
     ]);
 
-    register_tools!(registry, InventoryTools, use_impl: true, [
+    register_tools!(registry, InventoryTools , [
         check_inventory => |avail| {
             format!(
                 "Product {} has {} available in region {} (total: {})",
@@ -122,7 +122,7 @@ pub fn build_shopping_assistant_tools(user_id: String) -> ToolRegistry {
         },
     ]);
 
-    register_tools!(registry, CustomerOrderTools, context: user_id, use_impl: true, [
+    register_tools!(registry, CustomerOrderTools, context: user_id , [
         get_order_details => |o| match o {
             Some(o) => format!(
                 "Order {} status: {:?} (total: ${:.2})",
@@ -136,7 +136,7 @@ pub fn build_shopping_assistant_tools(user_id: String) -> ToolRegistry {
         } => |orders| format!("Retrieved {} past order(s)", orders.len()),
     ]);
 
-    register_tools!(registry, CartTools, context: user_id, use_impl: true, [
+    register_tools!(registry, CartTools, context: user_id , [
         get_cart(_: EmptyInput, uid) => UserCartInput {
             user_id: uid.clone(),
         } => |cart| match cart {

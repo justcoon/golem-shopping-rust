@@ -32,7 +32,7 @@ The application defines strongly typed Golem platform tools (`#[tool_definition]
 ### Key Features
 - **Two-Phase Checkout & Saga Inventory Reservations**: Multi-item inventory reservations coordinated via Golem's native saga pattern (`fallible_transaction`), ensuring automatic reverse-order compensation (release) if any item is out of stock, paired with a time-bounded hold window (10-minute TTL) during checkout preparation to prevent race conditions and cart modifications until confirmation or cancellation.
 - **Model Context Protocol (MCP) Integration**: Built-in Streamable HTTP MCP server on port `9007` exposing isolated, role-segregated endpoints for customer shopping (`shop-mcp`) and operations management (`manager-mcp`).
-- **First-Class Tools & Direct In-Process Execution**: Assistants mount tools declaratively using `register_tools!`, with seamless support for both ambient client RPC and direct in-process execution (`use_impl: true`).
+- **First-Class Tools & Declarative Mounting**: Assistants mount tools declaratively using `register_tools!`, backed by Golem tool client RPC with automatically derived schemas and doc comments.
 - **RESTful HTTP API**: All agents expose HTTP endpoints declared in `golem.yaml` and mapped directly to agent methods.
 - **Built-in Web Interfaces**: Zero-setup web clients served directly by Golem:
   - `/assistant`: Customer shopping assistant with real-time SSE streaming, collapsible tool inspection, and dynamic recommendations.
@@ -46,7 +46,7 @@ The application defines strongly typed Golem platform tools (`#[tool_definition]
 ## Quick Start
 
 ### 1. Prerequisites
-- [Golem CLI](https://learn.golem.cloud/cli) (version 1.6.2+)
+- [Golem CLI](https://learn.golem.cloud/cli) (version 1.6.4+)
 - Running Golem environment (local or cloud). See [Golem Quickstart](https://learn.golem.cloud/quickstart) for more information.
 
 ### 2. LLM Configuration
