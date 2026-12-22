@@ -83,7 +83,7 @@ const addToCart = async (product: Product) => {
           </router-link>
           <router-link
             v-if="authStore.isAuthenticated"
-            to="/assistant"
+            to="/aiassistant"
             class="btn btn-outline btn-lg"
           >
             <span>🤖 AI Shopping Assistant</span>

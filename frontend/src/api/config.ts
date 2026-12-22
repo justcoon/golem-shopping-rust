@@ -1,7 +1,9 @@
 import axios, { AxiosInstance, AxiosResponse } from "axios";
 
+export const API_BASE_URL = import.meta.env.DEV ? "/api" : "";
+
 const apiClient: AxiosInstance = axios.create({
-  baseURL: "/api", // This will be proxied to http://golem-shopping.test.local
+  baseURL: API_BASE_URL,
   headers: {
     "Content-Type": "application/json",
   },

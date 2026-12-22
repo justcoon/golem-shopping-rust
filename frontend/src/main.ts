@@ -83,7 +83,7 @@ const router = createRouter({
       beforeEnter: requireAuth,
     },
     {
-      path: "/assistant",
+      path: "/aiassistant",
       name: "assistant",
       component: ShoppingAssistantView,
       beforeEnter: requireAuth,
