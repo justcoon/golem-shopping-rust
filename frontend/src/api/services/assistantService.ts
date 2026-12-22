@@ -1,4 +1,4 @@
-import apiClient from "../config";
+import apiClient, { API_BASE_URL } from "../config";
 import { getProductsByIds, type Product } from "./productService.ts";
 import type { PriceFilterOptions } from "@/api/services/pricingService.ts";
 
@@ -170,7 +170,7 @@ export const streamChatWithAssistant = async (
 ): Promise<void> => {
   if (signal?.aborted) return;
 
-  const putResponse = await fetch(`/api/v1/assistant/${userId}/chat-stream`, {
+  const putResponse = await fetch(`${API_BASE_URL}/v1/assistant/${userId}/chat-stream`, {
     method: "PUT",
     signal,
     headers: {
@@ -197,8 +197,8 @@ export const streamChatWithAssistant = async (
       sessionPath = new URL(sessionPath).pathname;
     }
   } catch {}
-  if (!sessionPath.startsWith("/api")) {
-    sessionPath = `/api${sessionPath.startsWith("/") ? "" : "/"}${sessionPath}`;
+  if (API_BASE_URL && !sessionPath.startsWith(API_BASE_URL)) {
+    sessionPath = `${API_BASE_URL}${sessionPath.startsWith("/") ? "" : "/"}${sessionPath}`;
   }
 
   const slotName = "$result";

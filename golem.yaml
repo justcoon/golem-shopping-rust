@@ -21,20 +21,18 @@ components:
   shopping-rust:shopping:
     dir: ""
     templates: rust
+    buildMergeMode: prepend
+    build:
+      - command: npx vite build
+        dir: frontend
+        sources: ["src/**/*", "index.html", "package.json"]
+        targets: ["dist/**/*"]
     tools:
       catalog-tools: {}
       inventory-tools: {}
       cart-tools: {}
       customer-order-tools: {}
       manager-order-tools: {}
-
-    # Component environment variables can reference system environment variables with minijinja syntax:
-    #
-    #   env:
-    #     ENV_VAR_1: "{{ ENV_VAR_1 }}"
-    #     RENAMED_VAR_2: "{{ ENV_VAR_2 }}"
-    #     COMPOSED_VAR_3: "{{ ENV_VAR_3 }}-{{ ENV_VAR_4}}"
-    #\
 agents:
   WebAssistant:
     files:
@@ -45,6 +43,11 @@ agents:
     files:
       - sourcePath: ./web
         targetPath: /web
+        permissions: read-only
+  WebFrontend:
+    files:
+      - sourcePath: ./frontend/dist
+        targetPath: /frontend
         permissions: read-only
 
 secretDefaults:
@@ -106,3 +109,4 @@ httpApi:
         ManagerAgent: {}
         WebAssistant: {}
         WebManager: {}
+        WebFrontend: {}

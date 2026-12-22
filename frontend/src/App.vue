@@ -72,7 +72,7 @@ onMounted(() => {
 
           <router-link
             v-if="authStore.isAuthenticated"
-            to="/assistant"
+            to="/aiassistant"
             class="tab-link assistant-tab-link"
             active-class="active"
           >
@@ -115,7 +115,7 @@ onMounted(() => {
     <!-- Floating AI Assistant Launcher -->
     <router-link
       v-if="authStore.isAuthenticated && router.currentRoute.value.path !== '/assistant'"
-      to="/assistant"
+      to="/aiassistant"
       class="floating-assistant-fab"
       title="Open AI Shopping Assistant"
     >
